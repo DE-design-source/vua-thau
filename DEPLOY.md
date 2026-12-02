@@ -42,6 +42,14 @@ ssh root@222.255.184.134 'git -C /opt/vuathau pull'
 `site/` is mounted read-only, so no restart. After changing `deploy/Dockerfile` or `deploy/apache.conf`:
 `cd /opt/vuathau/deploy && docker compose up -d --build`.
 
+## bid.vuathau.com.vn
+
+Trang mời thầu (repo `DE-design-source/moi-thau`, clone ở `/opt/moi-thau`) chạy trong cùng container `vuathau-web`:
+`docker-compose.yml` mount `/opt/moi-thau/site` → `/var/www/bid` và `/opt/moi-thau/deploy/apache-bid.conf` → vhost
+`bid.vuathau.com.vn`; biến `LARK_WEBHOOK`, `MAIL_TO` ở `/opt/moi-thau/deploy/.env`. Cloudflare: `A bid` Proxied, Origin Rule
+có sẵn đã chuyển mọi request sang 8443. Cập nhật trang: `git -C /opt/moi-thau pull`; sửa vhost / `.env` thì
+`docker compose up -d --force-recreate`.
+
 ## Mail
 
 PHP `mail()` → msmtp → Gmail SMTP (`deploy/msmtprc`, not in git). Needs a Google Workspace **App Password** for `support@dezon.vn`

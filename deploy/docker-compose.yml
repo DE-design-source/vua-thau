@@ -19,6 +19,12 @@ services:
     volumes:
       - ../site:/var/www/html:ro
       - ./msmtprc:/etc/msmtprc:ro   # copy msmtprc.example, fill the SMTP app password; restart after edits
+      # bid.vuathau.com.vn: repo DE-design-source/moi-thau cloned at /opt/moi-thau (its own vhost, same port 8443)
+      - ../../moi-thau/site:/var/www/bid:ro
+      - ../../moi-thau/deploy/apache-bid.conf:/etc/apache2/conf-enabled/zz-bid.conf:ro
+    env_file:
+      - path: ../../moi-thau/deploy/.env   # LARK_WEBHOOK, MAIL_TO for the bid forms
+        required: false
     logging:
       driver: json-file
       options: { max-size: "10m", max-file: "3" }
