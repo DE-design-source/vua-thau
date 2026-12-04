@@ -22,6 +22,7 @@ services:
       # bid.vuathau.com.vn: repo DE-design-source/moi-thau cloned at /opt/moi-thau (its own vhost, same port 8443)
       - ../../moi-thau/site:/var/www/bid:ro
       - ../../moi-thau/deploy/apache-bid.conf:/etc/apache2/conf-enabled/zz-bid.conf:ro
+      - ../../moi-thau/data:/var/lib/moithau   # hàng chờ gửi lại Lark / Pro của bid (OUTBOX_DIR), chủ uid 33
     env_file:
       - path: ../../moi-thau/deploy/.env   # LARK_WEBHOOK, MAIL_TO for the bid forms
         required: false
